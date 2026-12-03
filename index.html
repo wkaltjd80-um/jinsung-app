@@ -322,20 +322,20 @@
 
             msgEl.innerText = message;
 
-            const baseToastClass = "fixed bottom-8 left-1/2 transform -translate-x-1/2 text-white px-8 py-5 rounded-2xl shadow-2xl border-2 text-lg sm:text-xl font-extrabold transition-all duration-300 pointer-events-none z-50 flex items-center justify-center gap-3.5 max-w-[92vw] text-center";
+            const baseToastClass = "fixed bottom-10 left-1/2 transform -translate-x-1/2 text-white px-9 py-6 sm:px-14 sm:py-8 rounded-3xl shadow-2xl border-4 font-extrabold transition-all duration-300 pointer-events-none z-50 flex items-center justify-center gap-4 sm:gap-5 max-w-[94vw] sm:min-w-[440px] text-center";
 
             if (type === 'error') {
-                toast.className = `${baseToastClass} bg-slate-900 border-red-400 translate-y-0 opacity-100`;
-                icon.className = "fa-solid fa-triangle-exclamation text-red-400 text-3xl sm:text-4xl shrink-0";
+                toast.className = `${baseToastClass} bg-slate-900 border-red-400 text-xl sm:text-2xl translate-y-0 opacity-100`;
+                icon.className = "fa-solid fa-triangle-exclamation text-red-400 text-4xl sm:text-5xl shrink-0";
             } else if (type === 'error-theme') {
-                toast.className = `${baseToastClass} bg-slate-900 border-amber-400 translate-y-0 opacity-100`;
-                icon.className = "fa-solid fa-bell text-amber-400 text-3xl sm:text-4xl shrink-0";
+                toast.className = `${baseToastClass} bg-slate-900 border-amber-400 text-xl sm:text-2xl translate-y-0 opacity-100`;
+                icon.className = "fa-solid fa-bell text-amber-400 text-4xl sm:text-5xl shrink-0";
             } else {
-                toast.className = `${baseToastClass} bg-emerald-950 border-emerald-400 translate-y-0 opacity-100`;
-                icon.className = "fa-solid fa-circle-check text-emerald-400 text-3xl sm:text-4xl shrink-0";
+                toast.className = `${baseToastClass} bg-emerald-950 border-emerald-400 text-2xl sm:text-3xl translate-y-0 opacity-100`;
+                icon.className = "fa-solid fa-circle-check text-emerald-400 text-5xl sm:text-6xl shrink-0";
             }
 
-            const duration = type === 'success' ? 3500 : 3000;
+            const duration = type === 'success' ? 4000 : 3000;
             window._toastTimer = setTimeout(() => {
                 toast.classList.remove('translate-y-0', 'opacity-100');
                 toast.classList.add('translate-y-20', 'opacity-0');
@@ -772,8 +772,8 @@
     </main>
 
     <!-- 글로벌 토스트 메시지 -->
-    <div id="toast" class="fixed bottom-8 left-1/2 transform -translate-x-1/2 translate-y-20 opacity-0 bg-slate-800 text-white px-8 py-5 rounded-2xl shadow-2xl border-2 border-slate-600 text-lg sm:text-xl font-extrabold transition-all duration-300 pointer-events-none z-50 flex items-center justify-center gap-3.5 max-w-[92vw] text-center">
-        <i class="fa-solid fa-circle-check text-emerald-400 text-3xl sm:text-4xl shrink-0"></i>
+    <div id="toast" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 translate-y-20 opacity-0 bg-slate-800 text-white px-9 py-6 sm:px-14 sm:py-8 rounded-3xl shadow-2xl border-4 border-slate-600 text-2xl sm:text-3xl font-extrabold transition-all duration-300 pointer-events-none z-50 flex items-center justify-center gap-4 sm:gap-5 max-w-[94vw] sm:min-w-[440px] text-center">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-5xl sm:text-6xl shrink-0"></i>
         <span id="toast-msg" class="leading-snug">시스템 메시지</span>
     </div>
 
