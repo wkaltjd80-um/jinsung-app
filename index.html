@@ -313,26 +313,33 @@
         window.showToast = function(message, type = "success") {
             const toast = document.getElementById('toast');
             const msgEl = document.getElementById('toast-msg');
-            const icon = toast.querySelector('i');
+            const icon = toast?.querySelector('i');
             if (!toast || !msgEl || !icon) return;
-            
-            msgEl.innerText = message;
-            
-            if(type === 'error') {
-                icon.className = "fa-solid fa-triangle-exclamation text-red-400";
-            } else if (type === 'error-theme') {
-                icon.className = "fa-solid fa-bell text-amber-400";
-            } else {
-                icon.className = "fa-solid fa-check-circle text-green-400";
-            }
-            
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
 
-            setTimeout(() => {
+            if (window._toastTimer) {
+                clearTimeout(window._toastTimer);
+            }
+
+            msgEl.innerText = message;
+
+            const baseToastClass = "fixed bottom-8 left-1/2 transform -translate-x-1/2 text-white px-8 py-5 rounded-2xl shadow-2xl border-2 text-lg sm:text-xl font-extrabold transition-all duration-300 pointer-events-none z-50 flex items-center justify-center gap-3.5 max-w-[92vw] text-center";
+
+            if (type === 'error') {
+                toast.className = `${baseToastClass} bg-slate-900 border-red-400 translate-y-0 opacity-100`;
+                icon.className = "fa-solid fa-triangle-exclamation text-red-400 text-3xl sm:text-4xl shrink-0";
+            } else if (type === 'error-theme') {
+                toast.className = `${baseToastClass} bg-slate-900 border-amber-400 translate-y-0 opacity-100`;
+                icon.className = "fa-solid fa-bell text-amber-400 text-3xl sm:text-4xl shrink-0";
+            } else {
+                toast.className = `${baseToastClass} bg-emerald-950 border-emerald-400 translate-y-0 opacity-100`;
+                icon.className = "fa-solid fa-circle-check text-emerald-400 text-3xl sm:text-4xl shrink-0";
+            }
+
+            const duration = type === 'success' ? 3500 : 3000;
+            window._toastTimer = setTimeout(() => {
                 toast.classList.remove('translate-y-0', 'opacity-100');
                 toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
+            }, duration);
         };
 
         window.exportToExcel = function() {
@@ -378,7 +385,7 @@
                         window.submitDefectOnline(payload),
                         new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 3000))
                     ]);
-                    window.showToast("[" + payload.type + "] 내역이 보고되었습니다.", "error-theme");
+                    window.showToast("[" + payload.type + "] 등록이 완료되었습니다!", "success");
                 } else {
                     throw new Error("Offline/Local fallback");
                 }
@@ -396,7 +403,7 @@
                 window.updateDefectDashboard();
                 window.updateDefectTable();
                 
-                window.showToast("[" + payload.type + "] 로컬(메모리)에 저장되었습니다.", "error-theme");
+                window.showToast("[" + payload.type + "] 로컬(메모리)에 등록 완료되었습니다.", "success");
                 form.reset();
                 form.defect_date.value = new Date().toISOString().split('T')[0];
             }
@@ -418,7 +425,7 @@
                         window.submitMachineOnline(line, cause, action, qty),
                         new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 2000))
                     ]);
-                    window.showToast("[설비고장] 내역이 보고되었습니다.", "error-theme");
+                    window.showToast("[설비고장] 등록이 완료되었습니다!", "success");
                 } else {
                     throw new Error("Offline/Local fallback");
                 }
@@ -436,7 +443,7 @@
                 window.updateDefectDashboard();
                 window.updateDefectTable();
                 
-                window.showToast("[설비고장] 로컬(메모리)에 저장되었습니다.", "error-theme");
+                window.showToast("[설비고장] 로컬(메모리)에 등록 완료되었습니다.", "success");
                 form.reset();
             }
         };
@@ -765,9 +772,9 @@
     </main>
 
     <!-- 글로벌 토스트 메시지 -->
-    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 translate-y-20 opacity-0 bg-slate-800 text-white px-6 py-3 rounded-full shadow-2xl text-sm font-bold transition-all duration-300 pointer-events-none z-50 flex items-center gap-2 whitespace-nowrap">
-        <i class="fa-solid fa-check-circle text-green-400 text-lg"></i>
-        <span id="toast-msg">시스템 메시지</span>
+    <div id="toast" class="fixed bottom-8 left-1/2 transform -translate-x-1/2 translate-y-20 opacity-0 bg-slate-800 text-white px-8 py-5 rounded-2xl shadow-2xl border-2 border-slate-600 text-lg sm:text-xl font-extrabold transition-all duration-300 pointer-events-none z-50 flex items-center justify-center gap-3.5 max-w-[92vw] text-center">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-3xl sm:text-4xl shrink-0"></i>
+        <span id="toast-msg" class="leading-snug">시스템 메시지</span>
     </div>
 
     <!-- 이미지 상세 조회 모달 -->
